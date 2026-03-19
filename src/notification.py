@@ -1841,14 +1841,14 @@ if __name__ == "__main__":
     print(report)
     
     # 保存到文件
-    print("\n=== 保存日报 ===")
+    print("\n=== Save Daily Reports ===")
     filepath = service.save_report_to_file(report)
-    print(f"保存成功: {filepath}")
+    print(f"Save Successful: {filepath}")
     
     # 推送测试
     if service.is_available():
-        print(f"\n=== 推送测试（{service.get_channel_names()}）===")
+        print(f"\n=== Push Test（{service.get_channel_names()}）===")
         success = service.send(report)
-        print(f"推送结果: {'成功' if success else '失败'}")
+        print(f"Push result: {'Success' if success else 'Failure'}")
     else:
-        print("\n通知渠道未配置，跳过推送测试")
+        print("\nNotification channel not configured，Skip Push Test")
